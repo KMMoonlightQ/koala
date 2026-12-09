@@ -189,6 +189,13 @@ impl Form {
         std::array::from_fn(|i| self.fields[i].lines().join("\n").trim().to_owned())
     }
     pub(super) fn handle(&mut self, event: Event) -> Action {
+        // A terminal may forward Command-C for Koala selections. Setup fields
+        // must not insert a literal 'c' or interpret it as Control-C.
+        if matches!(event, Event::Key(key) if matches!(key.code, KeyCode::Char('c' | 'C'))
+            && key.modifiers.contains(KeyModifiers::SUPER))
+        {
+            return Action::Continue;
+        }
         if self.pending.is_some() || self.picker.is_some() {
             if let Event::Key(key) = event
                 && key.kind != KeyEventKind::Release
@@ -528,6 +535,14 @@ mod tests {
         assert_eq!(form.finish_discovery(None), Action::Save);
         assert_eq!(form.fields[3].lines(), &["local-model"]);
         assert_eq!(form.handle(key(KeyCode::Esc)), Action::Cancel);
+    }
+    #[test]
+    fn forwarded_command_c_leaves_setup_fields_intact() {
+        let mut form = Form::new(&Config::default(), [false; 4]);
+        let before = form.values();
+        let event = Event::Key(KeyEvent::new(KeyCode::Char('c'), KeyModifiers::SUPER));
+        assert_eq!(form.handle(event), Action::Continue);
+        assert_eq!(form.values(), before);
     }
     #[test]
     fn rejects_invalid_values_and_protects_environment_fields() {

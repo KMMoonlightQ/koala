@@ -294,7 +294,7 @@ Enter 在空闲时发送、执行中加入队列；Cmd+Enter 中断当前任务�
 整段粘贴只插入草稿，不会自动发送。排队后输入框清空，输入框上方显示待执行消息；当前任务结束后按提交顺序逐条执行。
 Cmd+Enter 不清空原队列，新任务结束后继续队列。Ctrl+C / Esc 单独中断时暂停队列，
 待执行消息仍可取回编辑；发送下一条消息后恢复接续。新建或切换会话会清空队列。
-终端需要把带 Command 修饰键的 Enter 传给 Koala。如果在 iTerm2 中按键触发全屏，请参阅下方的 [iTerm2 快捷键设置](#iterm2-快捷键设置)。
+终端需要把带 Command 修饰键的 Enter 传给 Koala。iTerm2 用户可一次安装下方的 [iTerm2 快捷键设置](#iterm2-快捷键设置)。
 
 `Ctrl+V` 从系统剪贴板粘贴图片（无图片时粘贴文本）。图片会在输入框光标处显示为 `[image 1]`、`[image 2]` 等可编辑标记；
 可连续粘贴多张，再按 Enter 一起发送，也可以不输入文字直接发送图片。
@@ -315,7 +315,7 @@ Cmd+Enter 不清空原队列，新任务结束后继续队列。Ctrl+C / Esc 单
 
 - `Esc`：中断当前响应、工具或压缩操作；权限确认区打开时，拒绝本次操作。
 - 直接用滚轮或触控板上下滚动当前对话，到开头就停住。上翻后可以停在原处阅读，回到底部后恢复跟随。键盘可用 `PageUp` / `PageDown`，Mac 紧凑键盘可用 `Fn+↑` / `Fn+↓`。
-- 拖选对话或输入框中的文字后，`Ctrl+C` 复制 Koala 选区，`Esc` 取消选区。终端将 `⌘C` 转发给应用时也可以直接用它复制。iTerm2 用户可按住 `Option` 拖选，然后用 `⌘C` 或终端的「复制」菜单复制到本机剪贴板。[iTerm2 选区操作](https://iterm2.com/3.6/documentation-general-usage.html)
+- 拖选对话或输入框中的文字后，`Ctrl+C` 复制 Koala 选区，`Esc` 取消选区。终端将 `⌘C` 转发给应用时也可以直接用它复制。iTerm2 用户可按住 `Option` 拖选，然后用 iTerm2 的 **Edit → Copy** 复制到本机剪贴板。[iTerm2 选区操作](https://iterm2.com/3.6/documentation-general-usage.html)
 - 单击输入框可定位光标，拖选后可键入或删除来编辑选区。按住左键配合滚轮可以扩展对话选区。
 - 无选区时，`Ctrl+C` 中断执行中的整轮任务，空闲时清空输入。输入为空时可按 `Ctrl+D` 退出。
 - `Ctrl+End`：回到底部并恢复跟随。
@@ -346,14 +346,20 @@ Cmd+Enter 不清空原队列，新任务结束后继续队列。Ctrl+C / Esc 单
 
 ### iTerm2 快捷键设置
 
-iTerm2 默认用 `⌘ Enter` 切换全屏。可以为 Koala 建立专用配置，让这个按键在对话中立即提交输入。
+在 macOS 上运行一次 `koala setup-iterm2`（需要 Python 3）。它会为前台运行 Koala 的 iTerm2 窗格安装专用配置，然后从平时使用的窗格启动 `koala`。以后升级 Koala 时，首次从 iTerm2 启动对话会自动更新有变动的映射。
 
-1. 打开 iTerm2 设置中的 **Profiles**，复制平时使用的配置，将副本命名为 `Koala`。
-2. 在副本的 **Keys → Key Mappings** 中添加映射。快捷键按 `⌘ Enter`，动作选 **Send Escape Sequence**，内容填 `[13;9u`。iTerm2 会自动加上开头的 ESC。
-3. 在副本的 **Advanced → Automatic Profile Switching** 中添加规则 `&koala`。iTerm2 3.6 起按完整命令行匹配，如果平时用 `koala` 加参数启动，再添加一条 `&koala *`。
+| 按键 | 在 Koala 中的作用 |
+| --- | --- |
+| `⌘ Enter`、`Shift+Enter`、`Ctrl+J` | 立即提交、换行、换行 |
+| `⌘C`、`Ctrl+C`、`Ctrl+V` | 复制 Koala 选区、复制选区或中断、粘贴图片或文字 |
+| `Shift+Tab`、`Option+B` | 切换权限模式、打开临时对话 |
+| `Ctrl+R`、`Ctrl+T`、`Ctrl+O` | 搜索历史、打开 Todo、展开详情 |
+| `PageUp/Down`、`Home/End`、`Ctrl+End` | 翻页、在支持的面板定位首尾、回到对话底部 |
+| `F2`、`Ctrl+S` | 在设置表单选择预设或编辑模型列表、提交设置 |
 
-从原来的配置启动 `koala`，输入 `/help` 后按 `⌘ Enter` 应打开帮助。退出 Koala 后，iTerm2 会切回原配置。
-如果配置没有自动切换，请查看 iTerm2 对 Shell Integration 和匹配规则的说明。[iTerm2 自动切换配置](https://iterm2.com/documentation-automatic-profile-switching.html)
+验证时可先在草稿里按 `Shift+Enter` 换行，再清空草稿，输入 `/help` 并按 `⌘ Enter` 打开帮助。要复制 iTerm2 原生选区，可按住 Option 拖选并使用 **Edit → Copy**。Mac 功能行用于亮度调节时，用 `Fn+F2` 发送 F2。
+
+配置保存在 `~/Library/Application Support/iTerm2/DynamicProfiles/Koala.json`。退出 Koala 后 iTerm2 自动切回原配置，移除该文件即可卸载。如果已有手动配置占用了同一条自动切换规则，先在旧配置的 **Profiles → Advanced** 中移除这条规则。若窗格没有自动切换，请检查 Shell Integration 和前台命令的匹配情况。[iTerm2 自动切换配置](https://iterm2.com/documentation-automatic-profile-switching.html)
 
 ## 后台任务
 

@@ -1,3 +1,6 @@
+#[cfg(target_os = "macos")]
+mod iterm2;
+
 use anyhow::Result;
 use clap::{Parser, Subcommand};
 use koala::agent::agentmem::{AgentMemory, Kind, Note, Scope};
@@ -15,6 +18,10 @@ struct Cli {
 enum Command {
     /// Start an interactive chat session (default)
     Chat,
+    /// Install or update the Koala-only iTerm2 shortcut profile (requires Python 3)
+    #[cfg(target_os = "macos")]
+    #[command(name = "setup-iterm2")]
+    SetupIterm2,
     /// Inspect and maintain curated private memory for the current project
     Memory {
         #[command(subcommand)]
@@ -156,8 +163,14 @@ async fn main() -> Result<()> {
                 serde_json::to_string(&manifest)?
             );
         }
+        #[cfg(target_os = "macos")]
+        Command::SetupIterm2 => iterm2::install(false)?,
         Command::Memory { command } => memory_command(command)?,
-        Command::Chat => tui::run(&config::Config::load()?).await?,
+        Command::Chat => {
+            #[cfg(target_os = "macos")]
+            iterm2::refresh_if_installed();
+            tui::run(&config::Config::load()?).await?;
+        }
     }
     Ok(())
 }

@@ -599,7 +599,7 @@ pub fn text(lang: Lang, key: Key) -> &'static str {
              \n\
              Running & quitting\n\
              Esc closes a panel; with none open it interrupts the turn\n\
-             Drag to select · Ctrl+C copies · iTerm2: Option-drag then ⌘C for native copy\n\
+             Drag to select · Ctrl+C copies · iTerm2: Option-drag then Edit > Copy for native copy\n\
              Scroll the conversation with the wheel, trackpad, or PageUp / PageDown\n\
              Ctrl+C without a selection interrupts the turn; clears input when idle\n\
              Approval prompt: arrows select · Enter confirms · Esc denies\n\
@@ -623,7 +623,7 @@ pub fn text(lang: Lang, key: Key) -> &'static str {
              \n\
              运行与退出\n\
              Esc 关闭面板；无面板时中断前台工作\n\
-             拖选后 Ctrl+C 复制；iTerm2 可按住 Option 拖选后用 ⌘C 原生复制\n\
+             拖选后 Ctrl+C 复制；iTerm2 可按住 Option 拖选后用「编辑 → 复制」原生复制\n\
              使用滚轮、触控板或 PageUp / PageDown 滚动对话\n\
              无选区时 Ctrl+C 中断前台工作；空闲时清空输入\n\
              权限确认：方向键选择 · Enter 确认 · Esc 拒绝\n\

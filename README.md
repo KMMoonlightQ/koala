@@ -20,6 +20,8 @@ koala
 输入 `/quit` 退出。更新执行 `brew update` 后再执行 `brew upgrade KMMoonlightQ/tools/koala`。
 已有配置和会话保存在程序安装目录之外，升级会保留。
 
+iTerm2 用户可运行一次 `koala setup-iterm2` 安装 Koala 专用快捷键，需要 Python 3。[快捷键设置](docs/guide.md#iterm2-快捷键设置)
+
 ### 从源码构建
 
 需要支持 Rust 2024 edition 的 Rust 工具链（含 Cargo），以及支持流式响应和工具调用的
